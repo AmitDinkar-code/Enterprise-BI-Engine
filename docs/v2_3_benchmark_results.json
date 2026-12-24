@@ -1,0 +1,236 @@
+{
+  "dev": {
+    "manifest": {
+      "version": "2.3",
+      "seed": 42,
+      "per_family": 20,
+      "incidents": 160,
+      "dev": 96,
+      "test": 64,
+      "rows": {
+        "incidents": 160,
+        "subscriptions": 18675,
+        "payment_transactions": 2379,
+        "payment_recoveries": 2379,
+        "cancellations": 3255,
+        "kpi_history": 3980,
+        "support_records": 800
+      }
+    },
+    "metrics": {
+      "single_pass": {
+        "incidents": 96,
+        "exact_match": 0.9895833333333334,
+        "coverage": 0.7395833333333334,
+        "wrong_decisive_calls": 0,
+        "decisive_accuracy": 1.0,
+        "abstention_recall": 1.0,
+        "retrieval_precision_micro": 0.2608695652173913,
+        "retrieval_recall_micro": 1.0,
+        "mean_rounds": 1,
+        "mean_warehouse_operations": 3,
+        "mean_retrieval_queries": 3,
+        "mean_latency_ms": 14.17203125,
+        "per_family": {
+          "competitor": {
+            "correct": 12,
+            "n": 12
+          },
+          "missing_linkage": {
+            "correct": 12,
+            "n": 12
+          },
+          "mixed": {
+            "correct": 12,
+            "n": 12
+          },
+          "normal": {
+            "correct": 12,
+            "n": 12
+          },
+          "payment_defect": {
+            "correct": 12,
+            "n": 12
+          },
+          "recovered_payment_distractor": {
+            "correct": 12,
+            "n": 12
+          },
+          "seasonal": {
+            "correct": 11,
+            "n": 12
+          },
+          "sparse_history": {
+            "correct": 12,
+            "n": 12
+          }
+        }
+      },
+      "adaptive": {
+        "incidents": 96,
+        "exact_match": 0.9895833333333334,
+        "coverage": 0.7395833333333334,
+        "wrong_decisive_calls": 0,
+        "decisive_accuracy": 1.0,
+        "abstention_recall": 1.0,
+        "retrieval_precision_micro": 0.23809523809523808,
+        "retrieval_recall_micro": 0.8333333333333334,
+        "mean_rounds": 1.625,
+        "mean_warehouse_operations": 1.8854166666666667,
+        "mean_retrieval_queries": 1.625,
+        "mean_latency_ms": 8.17278125,
+        "per_family": {
+          "competitor": {
+            "correct": 12,
+            "n": 12
+          },
+          "missing_linkage": {
+            "correct": 12,
+            "n": 12
+          },
+          "mixed": {
+            "correct": 12,
+            "n": 12
+          },
+          "normal": {
+            "correct": 12,
+            "n": 12
+          },
+          "payment_defect": {
+            "correct": 12,
+            "n": 12
+          },
+          "recovered_payment_distractor": {
+            "correct": 12,
+            "n": 12
+          },
+          "seasonal": {
+            "correct": 11,
+            "n": 12
+          },
+          "sparse_history": {
+            "correct": 12,
+            "n": 12
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "manifest": {
+      "version": "2.3",
+      "seed": 42,
+      "per_family": 20,
+      "incidents": 160,
+      "dev": 96,
+      "test": 64,
+      "rows": {
+        "incidents": 160,
+        "subscriptions": 18675,
+        "payment_transactions": 2379,
+        "payment_recoveries": 2379,
+        "cancellations": 3255,
+        "kpi_history": 3980,
+        "support_records": 800
+      }
+    },
+    "metrics": {
+      "single_pass": {
+        "incidents": 64,
+        "exact_match": 1.0,
+        "coverage": 0.75,
+        "wrong_decisive_calls": 0,
+        "decisive_accuracy": 1.0,
+        "abstention_recall": 1.0,
+        "retrieval_precision_micro": 0.2608695652173913,
+        "retrieval_recall_micro": 1.0,
+        "mean_rounds": 1,
+        "mean_warehouse_operations": 3,
+        "mean_retrieval_queries": 3,
+        "mean_latency_ms": 12.953125,
+        "per_family": {
+          "competitor": {
+            "correct": 8,
+            "n": 8
+          },
+          "missing_linkage": {
+            "correct": 8,
+            "n": 8
+          },
+          "mixed": {
+            "correct": 8,
+            "n": 8
+          },
+          "normal": {
+            "correct": 8,
+            "n": 8
+          },
+          "payment_defect": {
+            "correct": 8,
+            "n": 8
+          },
+          "recovered_payment_distractor": {
+            "correct": 8,
+            "n": 8
+          },
+          "seasonal": {
+            "correct": 8,
+            "n": 8
+          },
+          "sparse_history": {
+            "correct": 8,
+            "n": 8
+          }
+        }
+      },
+      "adaptive": {
+        "incidents": 64,
+        "exact_match": 1.0,
+        "coverage": 0.75,
+        "wrong_decisive_calls": 0,
+        "decisive_accuracy": 1.0,
+        "abstention_recall": 1.0,
+        "retrieval_precision_micro": 0.23809523809523808,
+        "retrieval_recall_micro": 0.8333333333333334,
+        "mean_rounds": 1.625,
+        "mean_warehouse_operations": 1.875,
+        "mean_retrieval_queries": 1.625,
+        "mean_latency_ms": 7.7108437499999996,
+        "per_family": {
+          "competitor": {
+            "correct": 8,
+            "n": 8
+          },
+          "missing_linkage": {
+            "correct": 8,
+            "n": 8
+          },
+          "mixed": {
+            "correct": 8,
+            "n": 8
+          },
+          "normal": {
+            "correct": 8,
+            "n": 8
+          },
+          "payment_defect": {
+            "correct": 8,
+            "n": 8
+          },
+          "recovered_payment_distractor": {
+            "correct": 8,
+            "n": 8
+          },
+          "seasonal": {
+            "correct": 8,
+            "n": 8
+          },
+          "sparse_history": {
+            "correct": 8,
+            "n": 8
+          }
+        }
+      }
+    }
+  }
+}

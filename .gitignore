@@ -9,3 +9,4 @@ chroma_db/
 feedback_journal.jsonl
 .DS_Store
 .pytest_cache/
+benchmark_runs/

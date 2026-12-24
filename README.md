@@ -1,11 +1,15 @@
 # Enterprise BI Engine — Multi-Agent Adversarial Diagnostics Stack
 
-## V2 Phases 1–2: adaptive investigation and controlled analytical tools
+## V2 Phases 1–3: adaptive investigation, analytical tools and evaluation
 
 This branch adds bounded evidence-driven refinement, cumulative retrieval, a
 round trace, read-only allowlisted analytical operations and fail-closed stopping
 conditions without changing existing KPI arithmetic.
-See [the phased roadmap and Replay comparison](docs/V2_ROADMAP.md).
+Phase 3 adds an independent customer-level synthetic dataset and reproducible
+offline comparison of fixed versus adaptive reference policies. It does not
+replace the original three-scenario live/Replay application.
+See [the phased roadmap](docs/V2_ROADMAP.md) and
+[the V2.3 benchmark and instructions](docs/V2_3_BENCHMARK.md).
 The original single-pass Round 2 claims below are historical prototype context.
 
 **Accenture Innovation Challenge 2026 · Round 2 · BusinessIntelligence.ai**
