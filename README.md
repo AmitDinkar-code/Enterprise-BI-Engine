@@ -1,5 +1,12 @@
 # Enterprise BI Engine — Multi-Agent Adversarial Diagnostics Stack
 
+## V2 Phase 1: adaptive investigation
+
+This branch adds bounded evidence-driven refinement, cumulative retrieval, a
+round trace and fail-closed stopping conditions without changing KPI arithmetic.
+See [the phased roadmap and Replay comparison](docs/V2_ROADMAP.md).
+The original single-pass Round 2 claims below are historical prototype context.
+
 **Accenture Innovation Challenge 2026 · Round 2 · BusinessIntelligence.ai**
 
 A KPI intelligence-to-action engine. It detects material KPI movements with
@@ -33,7 +40,7 @@ Verify the backend without the UI:
 python agents.py 1 "VP of Revenue (Executive)"          # multi-factor incident
 python agents.py 2 "VP of Revenue (Executive)"          # abstain
 python agents.py 3 "Director of Engineering (Technical)"  # sparse history
-pytest tests/ -q                                        # 82 acceptance tests
+pytest tests/ -q                                        # acceptance + Phase 1 tests
 ```
 
 ### Running without an API key
@@ -294,7 +301,7 @@ names them.
 ## Test coverage
 
 ```
-pytest tests/ -q     # 82 passed
+pytest tests/ -q     # run the current suite
 ```
 
 Mapped to PRD acceptance criteria (`AC-*`), TRD requirements (`TR-*`), App Flow

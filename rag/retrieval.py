@@ -68,6 +68,9 @@ def retrieve_unstructured_context(
     anomaly_timestamp: str,
     window_hours: int = WINDOW_HOURS,
     per_query: int = 2,
+    *,
+    queries: list[str] | None = None,
+    exclude_ids: set[tuple[str, str]] | None = None,
 ) -> list[EvidenceItem]:
     """
     Retrieve evidence relevant to the anomaly, restricted to its time window.
@@ -82,30 +85,48 @@ def retrieve_unstructured_context(
             "chroma_db/ not found. Run `python setup_db.py` first."
         )
 
-    anchor = _parse_ts(anomaly_timestamp) or datetime(2026, 8, 25, 10, 0)
+    anchor = _parse_ts(anomaly_timestamp)
+    if anchor is None:
+        raise ValueError("Invalid incident timestamp")
+    if not 1 <= per_query <= 12 or not 0 < window_hours <= 24:
+        raise ValueError("Retrieval bounds exceeded")
+    probes = SCENARIO_QUERIES.get(scenario, SCENARIO_QUERIES[1]) if queries is None else queries
+    if len(probes) > 4 or any(not isinstance(q, str) or not q.strip() or len(q) > 240 for q in probes):
+        raise ValueError("Invalid retrieval probes")
+    excluded = exclude_ids or set()
     lo = anchor - timedelta(hours=window_hours)
     hi = anchor + timedelta(hours=window_hours)
 
     client = chromadb.PersistentClient(path=str(CHROMA_PATH))
     embed = LocalDeterministicEmbedding()
 
-    found: dict[str, EvidenceItem] = {}
+    found: dict[tuple[str, str], EvidenceItem] = {}
 
     for name in COLLECTIONS:
         col = client.get_collection(name=name, embedding_function=embed)
-        for query in SCENARIO_QUERIES.get(scenario, SCENARIO_QUERIES[1]):
-            res = col.query(query_texts=[query], n_results=per_query)
+        if col.count() == 0:
+            continue
+        for query in probes:
+            # Follow-up retrieval examines a larger bounded candidate pool so
+            # already-seen or out-of-window hits cannot consume every slot.
+            count = min(col.count(), per_query + (24 if queries is not None else 0))
+            res = col.query(query_texts=[query], n_results=count)
             ids = res["ids"][0]
             docs = res["documents"][0]
             metas = res["metadatas"][0]
             dists = res.get("distances", [[0.0] * len(ids)])[0]
 
+            accepted = 0
             for doc_id, text, meta, dist in zip(ids, docs, metas, dists):
                 ts = _parse_ts(str(meta.get("timestamp", "")))
                 in_window = bool(ts and lo <= ts <= hi)
-                if doc_id in found:
+                key = (name, doc_id)
+                if not in_window or key in excluded:
                     continue
-                found[doc_id] = EvidenceItem(
+                if key in found:
+                    found[key].distance = min(found[key].distance, round(float(dist), 4))
+                    continue
+                found[key] = EvidenceItem(
                     id=doc_id,
                     text=text,
                     source=str(meta.get("source", name)),
@@ -115,6 +136,9 @@ def retrieve_unstructured_context(
                     distance=round(float(dist), 4),
                     in_window=in_window,
                 )
+                accepted += 1
+                if accepted >= per_query:
+                    break
 
     items = [e for e in found.values() if e.in_window]
     items.sort(key=lambda e: e.distance)

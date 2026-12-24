@@ -323,13 +323,11 @@ class TestPipeline:
             assert name in SYSTEM_PROMPTS
 
     def test_bear_and_bull_take_opposing_sides(self):
-        r = run_diagnostic_pipeline(VP, 1)
-        agents_seen = [t["agent"] for t in r.debate_transcript]
-        assert "Debate_Agent" in agents_seen
-        debate = next(t["message"] for t in r.debate_transcript
-                      if t["agent"] == "Debate_Agent")
-        assert "internal" in debate.lower() or "gateway" in debate.lower()
-        assert "external" in debate.lower() or "competitor" in debate.lower()
+        r = run_diagnostic_pipeline(VP, 1, use_live_mode=False)
+        arguments = {t["agent"]: t["message"].lower() for t in r.debate_transcript}
+        assert "Bear_Agent" in arguments and "Bull_Agent" in arguments
+        assert "internal" in arguments["Bear_Agent"]
+        assert "external" in arguments["Bull_Agent"]
 
     def test_storyteller_preserves_arbitrator_confidence(self):
         """TRD section 6: the confidence value must be preserved exactly."""

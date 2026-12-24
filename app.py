@@ -183,6 +183,10 @@ def _render_sidebar() -> None:
                 on_change=_on_model_change,
             )
 
+        st.slider("Investigation rounds", 1, 5, 3, key="investigation_rounds", on_change=_reset_diagnostic,
+                  help="1 = single pass; additional rounds only run when new evidence is needed.")
+        st.slider("Initial evidence limit", 1, 24, 24, key="initial_evidence_limit", on_change=_reset_diagnostic,
+                  help="Set to 1 in Replay to demonstrate a real follow-up retrieval on the small seeded corpus.")
         st.divider()
         st.markdown("**Runtime Telemetry**")
         tel = st.session_state.telemetry
@@ -316,6 +320,20 @@ def _render_chat_result() -> None:
                     )
                     st.caption(ev["text"])
 
+    with st.expander("Investigation rounds and evidence trail", expanded=False):
+        for step in result.get("investigation_trace", []):
+            st.write(f"Round {step['round']} — confidence {step['confidence']}/100; "
+                     f"{step['evidence_count']} evidence records")
+            st.caption("New evidence: " + (", ".join(step["new_evidence_ids"]) or "None"))
+            if step["queries"]:
+                st.caption("Search probes: " + "; ".join(step["queries"]))
+            if step["gap"]:
+                st.caption(step["gap"])
+            if step.get("planned_followup"):
+                st.caption("Requested search: " + "; ".join(step["planned_followup"]))
+                st.write("Follow-up result:", step.get("followup_result", "not run"))
+        st.caption("Stopped: " + result.get("investigation_stop", "unknown"))
+
     # ---- Debate transcript as chat messages ----
     for turn in result["debate_transcript"]:
         agent = turn["agent"]
@@ -401,8 +419,7 @@ def _render_chat_result() -> None:
             "language model. The gate decision is the last line."
         )
         for line in result["gate_log"]:
-            st.markdown(f'<div class="gate-line">- {line}</div>',
-                        unsafe_allow_html=True)
+            st.text(f"- {line}")
 
         st.divider()
         left, right = st.columns(2)
@@ -468,6 +485,7 @@ def _run_pipeline(persona: str, scenario: int) -> None:
                 "debate": "⚔️ Agents debating root cause...",
                 "arbitrator": "⚖️ Arbitrator evaluating evidence...",
                 "storyteller": "📝 Storyteller generating JSON Action Plan...",
+                "refinement": "Searching for additional evidence before reassessing...",
             }
             if name in stage_labels:
                 status.write(stage_labels[name])
@@ -479,6 +497,8 @@ def _run_pipeline(persona: str, scenario: int) -> None:
                 on_stage=on_stage,
                 use_live_mode=(st.session_state.current_mode == "Live"),
                 model_name=st.session_state.current_model,
+                max_rounds=st.session_state.investigation_rounds,
+                initial_evidence_limit=st.session_state.initial_evidence_limit,
             )
         except SchemaViolation as exc:
             status.update(label="Diagnostic failed - output contract violated",
@@ -513,6 +533,8 @@ def _run_pipeline(persona: str, scenario: int) -> None:
         "watcher": result.watcher,
         "gate_log": result.gate_log,
         "abstain_reason": result.abstain_reason,
+        "investigation_trace": result.investigation_trace,
+        "investigation_stop": result.investigation_stop,
     }
     st.session_state.telemetry = result.telemetry
     st.rerun()
