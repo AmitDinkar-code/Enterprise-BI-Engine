@@ -26,6 +26,8 @@ class InvestigationState:
     rounds: list[dict] = field(default_factory=list)
     queries_seen: set[str] = field(default_factory=set)
     stop_reason: str = ""
+    analytical_results: list[dict] = field(default_factory=list)
+    analyses_seen: set[str] = field(default_factory=set)
 
     def __post_init__(self) -> None:
         if type(self.max_rounds) is not int or not 1 <= self.max_rounds <= MAX_ROUNDS:

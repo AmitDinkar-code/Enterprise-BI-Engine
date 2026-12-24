@@ -66,15 +66,44 @@ no-progress termination, cutoffs, invalid arbitration, RBAC, the sparse-history
 cap, schema gaps and unchanged Replay journeys. Tests are engineering behaviour
 checks, not a benchmark of causal accuracy.
 
-## Phase 2 — controlled quantitative investigations (planned)
+## Phase 2 — controlled quantitative investigations (implemented for existing data)
 
-Expose an allowlisted, read-only analytical operation registry with validated
-arguments, deterministic SQL, role-restricted results, provenance and explicit
-unavailable-data responses. The arbitrator may request operations to answer an
-unresolved question. Add customer-level synthetic transaction / cancellation
-fixtures and compare cohorts only when the schema contains them. Revise the
-separability policy based on verified field availability, not scenario labels.
-Do not use unrestricted model-generated SQL.
+Adds a bounded analytical-tool route inside the Phase 1 investigation loop.
+The arbitrator may request up to three material operations in its verdict; the
+router invokes each unique operation at most once, using the incident timestamp
+and persona supplied by the application, not by the model. Successful aggregate
+results (including source table, time scope and caveat) become extra context in
+the next debate, arbitration and final action. New SQL results alone count as
+investigative progress; the system does not have to retrieve another document.
+
+| Operation | Result | Required entitlement |
+|---|---|---|
+| `gateway_incident_profile` | Counts, totals and peak errors before/at/after incident (retrospective window) | Gateway errors |
+| `latency_history_summary` | Observed hourly p99 summary, sample/day counts | P99 latency |
+| `billing_exposure_summary` | Incident and historical failed-payment/churn exposure aggregates | MRR |
+| `customer_churn_breakdown` | Explicitly unavailable: absent customer-level reasons/linkage | Churn + MRR |
+
+The model sees permitted/supported operation names. SQL is fixed and
+parameterised; connections are read-only. A denied, unknown or unavailable
+material request fails closed, and a repeated operation cannot sustain a loop.
+No raw SQL or restricted data is handed to the model. The original churn
+separability gate remains intact. Customer-level fixtures, dynamic separability
+and true causal identification are **not implemented**; those require a separate
+schema/data design and independent validation.
+
+### Demonstrate Phase 2 without a provider key
+
+```bash
+GROQ_API_KEY= python agents.py 1 "VP of Revenue (Executive)" 3 24 --replay-analytics
+```
+
+In Streamlit choose Replay and enable **Replay demo: request analytical check**.
+The recorded gateway profile comes from real SQL against the synthetic store;
+the decision to request it and the language/confidence assessment are scripted
+in this demo. In live mode the arbitrator chooses among allowlisted operations.
+The investigation expander shows each tool result and provenance. The new
+regression tests exercise successful SQL, denied and unavailable operations,
+no repeated calls, second-round context, and the Streamlit analytical trace.
 
 ## Phase 3 — independent verification and action repair (planned)
 

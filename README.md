@@ -1,9 +1,10 @@
 # Enterprise BI Engine — Multi-Agent Adversarial Diagnostics Stack
 
-## V2 Phase 1: adaptive investigation
+## V2 Phases 1–2: adaptive investigation and controlled analytical tools
 
 This branch adds bounded evidence-driven refinement, cumulative retrieval, a
-round trace and fail-closed stopping conditions without changing KPI arithmetic.
+round trace, read-only allowlisted analytical operations and fail-closed stopping
+conditions without changing existing KPI arithmetic.
 See [the phased roadmap and Replay comparison](docs/V2_ROADMAP.md).
 The original single-pass Round 2 claims below are historical prototype context.
 
@@ -40,7 +41,7 @@ Verify the backend without the UI:
 python agents.py 1 "VP of Revenue (Executive)"          # multi-factor incident
 python agents.py 2 "VP of Revenue (Executive)"          # abstain
 python agents.py 3 "Director of Engineering (Technical)"  # sparse history
-pytest tests/ -q                                        # acceptance + Phase 1 tests
+pytest tests/ -q                                        # acceptance + V2 tests
 ```
 
 ### Running without an API key

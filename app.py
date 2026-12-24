@@ -187,6 +187,8 @@ def _render_sidebar() -> None:
                   help="1 = single pass; additional rounds only run when new evidence is needed.")
         st.slider("Initial evidence limit", 1, 24, 24, key="initial_evidence_limit", on_change=_reset_diagnostic,
                   help="Set to 1 in Replay to demonstrate a real follow-up retrieval on the small seeded corpus.")
+        st.checkbox("Replay demo: request analytical check", value=False, key="replay_analytics_demo",
+                    on_change=_reset_diagnostic, help="In Replay, exercise the allowlisted SQL feedback route once.")
         st.divider()
         st.markdown("**Runtime Telemetry**")
         tel = st.session_state.telemetry
@@ -329,6 +331,11 @@ def _render_chat_result() -> None:
                 st.caption("Search probes: " + "; ".join(step["queries"]))
             if step["gap"]:
                 st.caption(step["gap"])
+            for check in step.get("analytical_checks", []):
+                st.write(f"Analytical check: {check['operation']} — {check['status']}")
+                st.caption(check["note"])
+                if check["values"]:
+                    st.write(check["scope"], check["values"])
             if step.get("planned_followup"):
                 st.caption("Requested search: " + "; ".join(step["planned_followup"]))
                 st.write("Follow-up result:", step.get("followup_result", "not run"))
@@ -486,6 +493,7 @@ def _run_pipeline(persona: str, scenario: int) -> None:
                 "arbitrator": "⚖️ Arbitrator evaluating evidence...",
                 "storyteller": "📝 Storyteller generating JSON Action Plan...",
                 "refinement": "Searching for additional evidence before reassessing...",
+                "analysis": "Running an authorised deterministic analytical check...",
             }
             if name in stage_labels:
                 status.write(stage_labels[name])
@@ -499,6 +507,7 @@ def _run_pipeline(persona: str, scenario: int) -> None:
                 model_name=st.session_state.current_model,
                 max_rounds=st.session_state.investigation_rounds,
                 initial_evidence_limit=st.session_state.initial_evidence_limit,
+                replay_analytics_demo=st.session_state.replay_analytics_demo,
             )
         except SchemaViolation as exc:
             status.update(label="Diagnostic failed - output contract violated",
@@ -535,6 +544,7 @@ def _run_pipeline(persona: str, scenario: int) -> None:
         "abstain_reason": result.abstain_reason,
         "investigation_trace": result.investigation_trace,
         "investigation_stop": result.investigation_stop,
+        "analytical_results": result.analytical_results,
     }
     st.session_state.telemetry = result.telemetry
     st.rerun()

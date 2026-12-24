@@ -73,22 +73,28 @@ class TestDataFoundation:
         con.close()
         assert days == 3
 
-    def test_seeding_is_idempotent(self):
-        """Re-running setup_db.py must not duplicate rows."""
+    def test_seeding_is_idempotent(self, tmp_path):
+        """Re-seed isolated stores, never delete a Chroma store with cached clients."""
         import duckdb
-        con = duckdb.connect(str(ROOT / "enterprise_bi.duckdb"), read_only=True)
-        before = con.execute("SELECT COUNT(*) FROM billing_mrr").fetchone()[0]
-        con.close()
-
-        subprocess.run(
-            [sys.executable, "setup_db.py"], cwd=ROOT,
-            check=True, capture_output=True,
+        script = (
+            "from pathlib import Path; import sys; import setup_db; "
+            "setup_db.DUCKDB_PATH=Path(sys.argv[1]); setup_db.CHROMA_PATH=Path(sys.argv[2]); "
+            "setup_db.main()"
         )
-
-        con = duckdb.connect(str(ROOT / "enterprise_bi.duckdb"), read_only=True)
-        after = con.execute("SELECT COUNT(*) FROM billing_mrr").fetchone()[0]
-        con.close()
-        assert before == after
+        billing = tmp_path / "billing.duckdb"
+        chroma = tmp_path / "chroma"
+        command = [sys.executable, "-c", script, str(billing), str(chroma)]
+        subprocess.run(command, cwd=ROOT, check=True, capture_output=True)
+        with duckdb.connect(str(billing), read_only=True) as con:
+            before = con.execute("SELECT * FROM billing_mrr ORDER BY record_date").fetchall()
+        subprocess.run(command, cwd=ROOT, check=True, capture_output=True)
+        with duckdb.connect(str(billing), read_only=True) as con:
+            after = con.execute("SELECT * FROM billing_mrr ORDER BY record_date").fetchall()
+        assert before == after and len(after) == 28
+        check = ("import chromadb, sys; c=chromadb.PersistentClient(path=sys.argv[1]); "
+                 "assert sorted(x.count() for x in [c.get_collection('zendesk_tickets'), "
+                 "c.get_collection('slack_engineering')]) == [3,3]")
+        subprocess.run([sys.executable, "-c", check, str(chroma)], cwd=ROOT, check=True, capture_output=True)
 
 
 # ===========================================================================

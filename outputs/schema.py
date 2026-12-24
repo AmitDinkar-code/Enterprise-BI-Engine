@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
@@ -71,6 +71,8 @@ class ArbitrationResult(BaseModel):
     external_confidence: int = Field(..., ge=0, le=100)
     rationale: str = ""
     followup_queries: list[str] = Field(default_factory=list, max_length=4)
+    analysis_requests: list[Literal["gateway_incident_profile", "latency_history_summary",
+                                    "billing_exposure_summary", "customer_churn_breakdown"]] = Field(default_factory=list, max_length=3)
 
     @field_validator("followup_queries")
     @classmethod
