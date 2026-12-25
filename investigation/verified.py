@@ -94,13 +94,19 @@ class GroqProvider:
         return response.choices[0].message.content or ""
 
 
-def run_verified(store, incident, persona, provider: Provider, *, max_calls=MAX_MODEL_CALLS, include_audit=False, memory=None, tenant=None):
+def run_verified(store, incident, persona, provider: Provider, *, max_calls=MAX_MODEL_CALLS, include_audit=False, memory=None, tenant=None, policy_registry=None):
     """Run against a caller-owned warehouse; authorize BEFORE issuing any query."""
     authorize(persona)
     if type(max_calls) is not int or not 1 <= max_calls <= MAX_MODEL_CALLS:
         raise ValueError("Invalid model-call budget")
     started = time.perf_counter()
-    obs = investigate(store, incident, "adaptive", include_evidence=True)
+    strategy = "baseline"
+    if policy_registry is not None:
+        if tenant is None:
+            raise ValueError("Policy registry requires tenant scope")
+        strategy = policy_registry.active_strategy(tenant, persona)
+    obs = investigate(store, incident, "adaptive", include_evidence=True,
+                      initial_probe=strategy == "baseline")
     if memory is not None:
         from lifecycle.memory import relevant_hints
         if tenant is None:
@@ -148,6 +154,7 @@ def run_verified(store, incident, persona, provider: Provider, *, max_calls=MAX_
               "proposal": final.model_dump(), "verification_trace": trace, "model_calls": calls,
               "observation_gate_reason": obs["reason"],
               "memory_ids": [r["id"] for r in obs.get("memory_hints", [])],
+              "policy_strategy": strategy,
               "investigation_trace": obs["trace"],
               "latency_ms": round((time.perf_counter() - started) * 1000, 3)}
     if include_audit:
@@ -170,6 +177,7 @@ def main(argv=None):
     parser.add_argument("--provider", choices=("reference", "groq"), default="reference")
     parser.add_argument("--model", help="Required for Groq")
     parser.add_argument("--max-calls", type=int, default=MAX_MODEL_CALLS)
+    parser.add_argument("--policy-registry", type=Path, help="Scoped reviewed policy registry")
     parser.add_argument("--memory", type=Path, help="Reviewed local memory SQLite file")
     parser.add_argument("--tenant", help="Trusted local tenant scope for memory")
     parser.add_argument("--audit", action="store_true", help="Include quarantined draft and observations (trusted local analyst only)")
@@ -179,14 +187,18 @@ def main(argv=None):
     if args.provider == "groq" and not args.model:
         parser.error("--model is required for Groq")
     provider = ReferenceProvider() if args.provider == "reference" else GroqProvider(args.model)
-    if args.memory and not args.tenant:
-        parser.error("--memory requires --tenant")
+    if (args.memory or args.policy_registry) and not args.tenant:
+        parser.error("Memory and policy registry require --tenant")
     memory = None
     if args.memory:
         from lifecycle.memory import Memory
         memory = Memory(args.memory)
+    registry = None
+    if args.policy_registry:
+        from lifecycle.learning import PolicyRegistry
+        registry = PolicyRegistry(args.policy_registry)
     result = run_incident(args.data, args.incident, args.persona, provider, max_calls=args.max_calls,
-                          include_audit=args.audit, memory=memory, tenant=args.tenant)
+                          include_audit=args.audit, memory=memory, tenant=args.tenant, policy_registry=registry)
     result["provider"] = args.provider
     print(json.dumps(result, indent=2, allow_nan=False))
 

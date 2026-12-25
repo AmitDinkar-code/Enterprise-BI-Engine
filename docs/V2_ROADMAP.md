@@ -155,12 +155,12 @@ externally observed pre/post outcomes with comparison counts and availability.
 No action execution, causal attribution or empirical confidence calibration
 is claimed.
 
-## V3.0 — controlled learning (planned)
+## V3.0 — controlled policy adaptation (implemented locally)
 
-Use reviewed failures and outcomes to propose changes to retrieval, routing,
-thresholds or prompts. Version candidates, evaluate on independently held-out
-incidents, require human promotion and retain rollback. Do not automatically
-retrain or alter production behavior from unverified feedback.
+See [V3.0 learning](V3_0_LEARNING.md). Reviewed hints can propose a bounded
+retrieval policy challenger. Independent synthetic-seed evaluation, explicit
+separate reviewer promotion and rollback are enforced. The baseline remains
+the default; no autonomous training or production activation is claimed.
 
 ## V3.1–3.2 — production engineering and pilot (planned)
 
