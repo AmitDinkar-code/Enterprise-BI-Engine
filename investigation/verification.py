@@ -191,6 +191,7 @@ def model_payload(observation: dict) -> dict:
             "observed_metrics": facts(observation),
             "records": [{"id": r["id"], "source": r["source"], "text": r["text"][:2000],
                          "timestamp": r["timestamp"]} for r in observation["evidence"]],
+            "historical_hints_not_evidence": observation.get("memory_hints", []),
             "schema": Proposal.model_json_schema(),
             "required_metrics": {d: sorted(required_facts(d)) for d in ACTIONS},
             "allowed_actions": ACTIONS}

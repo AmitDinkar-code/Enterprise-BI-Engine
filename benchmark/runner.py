@@ -18,7 +18,7 @@ MAX_ROUNDS = 3
 MAX_RECORDS = 6
 
 
-def investigate(store, incident, policy, *, include_evidence=False):
+def investigate(store, incident, policy, *, include_evidence=False, initial_probe=True):
     """Reference policy, not the existing LLM/Replay diagnosis implementation.
 
     Both variants share the same materiality, linkage and corroboration gates.
@@ -37,7 +37,10 @@ def investigate(store, incident, policy, *, include_evidence=False):
             if len(evidence) < MAX_RECORDS:
                 evidence[item.id] = item
         trace.append({"round": round_number, "query": query, "new_records": [e.id for e in new]})
-    retrieve(INITIAL_QUERY, 1)
+    if type(initial_probe) is not bool or (not initial_probe and policy != "adaptive"):
+        raise ValueError("Invalid initial probe strategy")
+    if initial_probe:
+        retrieve(INITIAL_QUERY, 1)
     rounds = 1
     # Lack of a weekday baseline cannot justify a diagnosis of material churn.
     material = snap["loss_ratio"] > max(0.05, (snap["weekday_baseline"] or 0) + 0.04)

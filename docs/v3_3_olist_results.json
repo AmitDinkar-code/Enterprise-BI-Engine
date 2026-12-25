@@ -1,0 +1,396 @@
+{
+  "domain": "olist",
+  "mode": "historical_real_extract_or_local_fixture",
+  "rule": "approved_due_day_missed_v1",
+  "period": {
+    "start": "2017-01-01",
+    "end": "2018-07-31"
+  },
+  "extract_summary": {
+    "orders": 99441,
+    "unique_buyers": 96096,
+    "orders_with_payment_records": 99440,
+    "payment_extract_total_cents": 1600887212,
+    "item_extract_total_cents": 1359164370,
+    "freight_extract_total_cents": 225190954,
+    "orders_with_reviews": 98673
+  },
+  "scan_summary": {
+    "days": 577,
+    "statuses": {
+      "insufficient_cohort": 232,
+      "insufficient_history": 30,
+      "not_flagged": 298,
+      "flagged": 17
+    },
+    "eligible_orders": 87568,
+    "missed_due_orders": 8533,
+    "missed_due_rate": 0.09744427188013886
+  },
+  "ground_truth_available": false,
+  "source_manifest": {
+    "adapter": "olist-v3.3",
+    "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "source_license": "CC BY-NC-SA 4.0 (see source data card)",
+    "source_archive_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "source_file_sha256": {
+      "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    },
+    "rows": {
+      "customers": 99441,
+      "orders": 99441,
+      "items": 112650,
+      "payments": 103886,
+      "reviews": 99224,
+      "products": 32951
+    },
+    "purchase_range": [
+      "2016-09-04 21:15:19",
+      "2018-10-17 17:30:18"
+    ],
+    "integrity": {
+      "orders_without_customer": 0,
+      "items_without_order": 0,
+      "items_without_product": 0,
+      "payments_without_order": 0,
+      "reviews_without_order": 0,
+      "invalid_amounts": 0,
+      "invalid_review_scores": 0,
+      "missing_customer_identity": 0,
+      "missing_order_anchors": 0
+    },
+    "data_quality": {
+      "missing_approval": 160,
+      "missing_delivery": 2965,
+      "missing_handoff": 1783,
+      "approval_before_purchase": 0,
+      "delivery_before_purchase": 0,
+      "handoff_before_purchase": 166,
+      "handoff_after_delivery": 23,
+      "due_before_purchase": 0,
+      "review_without_text": 58256,
+      "review_missing_answer_time": 0,
+      "review_answer_before_survey": 0,
+      "multiple_reviews_orders": 547
+    },
+    "currency": "BRL",
+    "clock": "source-local naive; timezone not supplied"
+  },
+  "top_alert_days": [
+    {
+      "incident_id": "olist-2018-03-21-approved_due_day_missed_v1",
+      "due_day": "2018-03-21",
+      "detected_at": "2018-03-22T00:00:00",
+      "eligible": 472,
+      "missed": 130,
+      "missed_rate": 0.2754237288135593,
+      "matched_days": 11,
+      "baseline_eligible": 3827,
+      "baseline_missed": 408,
+      "baseline_rate": 0.10661092239351973,
+      "rate_lift": 0.1688128064200396,
+      "excess_missed_vs_baseline": 79.67964463025868,
+      "status": "flagged",
+      "evidence_count": 6,
+      "handoff_observations": {
+        "handoff_not_observed_by_deadline": 7,
+        "handoff_observed_by_deadline": 123
+      },
+      "review_counts": {
+        "missed": {
+          "rated": 117,
+          "low_scores": 81,
+          "lexical_matches": 46
+        },
+        "on_time": {
+          "rated": 334,
+          "low_scores": 41,
+          "lexical_matches": 69
+        }
+      },
+      "delivery_observed_after_deadline_by_cutoff": 54,
+      "delivery_not_observed_by_cutoff": 76,
+      "investigation_as_of": "2018-03-29T00:00:00",
+      "diagnosis": "not_established",
+      "region_concentrations": [
+        {
+          "state": "RJ",
+          "eligible": 59,
+          "missed": 36
+        },
+        {
+          "state": "SP",
+          "eligible": 187,
+          "missed": 29
+        },
+        {
+          "state": "MG",
+          "eligible": 66,
+          "missed": 20
+        },
+        {
+          "state": "RS",
+          "eligible": 29,
+          "missed": 5
+        },
+        {
+          "state": "PR",
+          "eligible": 28,
+          "missed": 4
+        }
+      ]
+    },
+    {
+      "incident_id": "olist-2018-03-23-approved_due_day_missed_v1",
+      "due_day": "2018-03-23",
+      "detected_at": "2018-03-24T00:00:00",
+      "eligible": 371,
+      "missed": 115,
+      "missed_rate": 0.30997304582210244,
+      "matched_days": 12,
+      "baseline_eligible": 4142,
+      "baseline_missed": 474,
+      "baseline_rate": 0.11443746982134234,
+      "rate_lift": 0.1955355760007601,
+      "excess_missed_vs_baseline": 72.543698696282,
+      "status": "flagged",
+      "evidence_count": 6,
+      "handoff_observations": {
+        "handoff_not_observed_by_deadline": 4,
+        "handoff_observed_by_deadline": 111
+      },
+      "review_counts": {
+        "missed": {
+          "rated": 96,
+          "low_scores": 76,
+          "lexical_matches": 50
+        },
+        "on_time": {
+          "rated": 245,
+          "low_scores": 35,
+          "lexical_matches": 36
+        }
+      },
+      "delivery_observed_after_deadline_by_cutoff": 36,
+      "delivery_not_observed_by_cutoff": 79,
+      "investigation_as_of": "2018-03-31T00:00:00",
+      "diagnosis": "not_established",
+      "region_concentrations": [
+        {
+          "state": "RJ",
+          "eligible": 44,
+          "missed": 29
+        },
+        {
+          "state": "MG",
+          "eligible": 51,
+          "missed": 21
+        },
+        {
+          "state": "SP",
+          "eligible": 128,
+          "missed": 19
+        },
+        {
+          "state": "SC",
+          "eligible": 24,
+          "missed": 9
+        },
+        {
+          "state": "PR",
+          "eligible": 22,
+          "missed": 7
+        }
+      ]
+    },
+    {
+      "incident_id": "olist-2017-12-18-approved_due_day_missed_v1",
+      "due_day": "2017-12-18",
+      "detected_at": "2017-12-19T00:00:00",
+      "eligible": 493,
+      "missed": 107,
+      "missed_rate": 0.21703853955375255,
+      "matched_days": 11,
+      "baseline_eligible": 2587,
+      "baseline_missed": 202,
+      "baseline_rate": 0.0780827212988017,
+      "rate_lift": 0.13895581825495085,
+      "excess_missed_vs_baseline": 68.50521839969076,
+      "status": "flagged",
+      "evidence_count": 6,
+      "handoff_observations": {
+        "handoff_not_observed_by_deadline": 15,
+        "handoff_observed_by_deadline": 92
+      },
+      "review_counts": {
+        "missed": {
+          "rated": 99,
+          "low_scores": 72,
+          "lexical_matches": 38
+        },
+        "on_time": {
+          "rated": 380,
+          "low_scores": 39,
+          "lexical_matches": 54
+        }
+      },
+      "delivery_observed_after_deadline_by_cutoff": 40,
+      "delivery_not_observed_by_cutoff": 67,
+      "investigation_as_of": "2017-12-26T00:00:00",
+      "diagnosis": "not_established",
+      "region_concentrations": [
+        {
+          "state": "RJ",
+          "eligible": 100,
+          "missed": 43
+        },
+        {
+          "state": "SP",
+          "eligible": 198,
+          "missed": 28
+        },
+        {
+          "state": "MG",
+          "eligible": 64,
+          "missed": 6
+        },
+        {
+          "state": "PR",
+          "eligible": 24,
+          "missed": 4
+        }
+      ]
+    },
+    {
+      "incident_id": "olist-2018-03-22-approved_due_day_missed_v1",
+      "due_day": "2018-03-22",
+      "detected_at": "2018-03-23T00:00:00",
+      "eligible": 468,
+      "missed": 114,
+      "missed_rate": 0.24358974358974358,
+      "matched_days": 11,
+      "baseline_eligible": 3891,
+      "baseline_missed": 418,
+      "baseline_rate": 0.10742739655615523,
+      "rate_lift": 0.13616234703358837,
+      "excess_missed_vs_baseline": 63.72397841171935,
+      "status": "flagged",
+      "evidence_count": 6,
+      "handoff_observations": {
+        "handoff_not_observed_by_deadline": 4,
+        "handoff_observed_by_deadline": 110
+      },
+      "review_counts": {
+        "missed": {
+          "rated": 104,
+          "low_scores": 79,
+          "lexical_matches": 54
+        },
+        "on_time": {
+          "rated": 345,
+          "low_scores": 42,
+          "lexical_matches": 48
+        }
+      },
+      "delivery_observed_after_deadline_by_cutoff": 53,
+      "delivery_not_observed_by_cutoff": 61,
+      "investigation_as_of": "2018-03-30T00:00:00",
+      "diagnosis": "not_established",
+      "region_concentrations": [
+        {
+          "state": "RJ",
+          "eligible": 65,
+          "missed": 39
+        },
+        {
+          "state": "SP",
+          "eligible": 172,
+          "missed": 26
+        },
+        {
+          "state": "MG",
+          "eligible": 69,
+          "missed": 10
+        },
+        {
+          "state": "PR",
+          "eligible": 36,
+          "missed": 8
+        },
+        {
+          "state": "RS",
+          "eligible": 27,
+          "missed": 2
+        }
+      ]
+    },
+    {
+      "incident_id": "olist-2018-03-19-approved_due_day_missed_v1",
+      "due_day": "2018-03-19",
+      "detected_at": "2018-03-20T00:00:00",
+      "eligible": 471,
+      "missed": 106,
+      "missed_rate": 0.22505307855626328,
+      "matched_days": 9,
+      "baseline_eligible": 3131,
+      "baseline_missed": 294,
+      "baseline_rate": 0.09389971255190036,
+      "rate_lift": 0.13115336600436292,
+      "excess_missed_vs_baseline": 61.773235388054935,
+      "status": "flagged",
+      "evidence_count": 6,
+      "handoff_observations": {
+        "handoff_not_observed_by_deadline": 4,
+        "handoff_observed_by_deadline": 102
+      },
+      "review_counts": {
+        "missed": {
+          "rated": 92,
+          "low_scores": 66,
+          "lexical_matches": 47
+        },
+        "on_time": {
+          "rated": 358,
+          "low_scores": 37,
+          "lexical_matches": 50
+        }
+      },
+      "delivery_observed_after_deadline_by_cutoff": 41,
+      "delivery_not_observed_by_cutoff": 65,
+      "investigation_as_of": "2018-03-27T00:00:00",
+      "diagnosis": "not_established",
+      "region_concentrations": [
+        {
+          "state": "RJ",
+          "eligible": 76,
+          "missed": 37
+        },
+        {
+          "state": "SP",
+          "eligible": 195,
+          "missed": 31
+        },
+        {
+          "state": "MG",
+          "eligible": 54,
+          "missed": 10
+        },
+        {
+          "state": "SC",
+          "eligible": 20,
+          "missed": 7
+        },
+        {
+          "state": "PR",
+          "eligible": 31,
+          "missed": 4
+        }
+      ]
+    }
+  ]
+}

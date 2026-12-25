@@ -1022,6 +1022,10 @@ def _abstain_narrative(
 # ===========================================================================
 
 def _cli() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "--olist":
+        from domains.olist.run import main
+        main(sys.argv[2:])
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "--verified-incident":
         from investigation.verified import main
         main(sys.argv[2:])

@@ -1,0 +1,80 @@
+{
+  "mode": "local_synthetic_shadow",
+  "incidents": 64,
+  "http_success": 64,
+  "correct_labels": 64,
+  "wrong_decisive": 0,
+  "decisive_recall": 1.0,
+  "required_abstentions": 16,
+  "required_abstentions_correct": 16,
+  "latency_ms": {
+    "p50": 21.131179999997585,
+    "p95": 73.81877199998144,
+    "max": 113.28395599991836
+  },
+  "security_probes": [
+    {
+      "name": "cross_tenant_a_to_b",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "name": "cross_tenant_b_to_a",
+      "expected": 404,
+      "observed": 404,
+      "pass": true
+    },
+    {
+      "name": "denied_role",
+      "expected": 403,
+      "observed": 403,
+      "pass": true
+    },
+    {
+      "name": "missing_token",
+      "expected": 401,
+      "observed": 401,
+      "pass": true
+    },
+    {
+      "name": "invalid_token",
+      "expected": 401,
+      "observed": 401,
+      "pass": true
+    },
+    {
+      "name": "tenant_override",
+      "expected": 400,
+      "observed": 400,
+      "pass": true
+    },
+    {
+      "name": "oversized_body",
+      "expected": 413,
+      "observed": 413,
+      "pass": true
+    }
+  ],
+  "local_gates": {
+    "minimum_32_incidents": true,
+    "all_success": true,
+    "zero_wrong_decisive": true,
+    "all_required_abstentions": true,
+    "label_agreement_at_least_90pct": true,
+    "decisive_recall_at_least_90pct": true,
+    "all_security_probes": true,
+    "no_audit_drafts": true,
+    "reference_only": true
+  },
+  "local_pass": true,
+  "real_pilot_status": "BLOCKED_PENDING_EXTERNAL_EVIDENCE",
+  "real_pilot_blockers": [
+    "approved customer data and independent labels",
+    "authenticated enterprise identity and TLS",
+    "deployed infrastructure security/load review",
+    "human operator and customer authorization",
+    "live-model quality and cost validation if live mode is required",
+    "observed business outcomes"
+  ]
+}
