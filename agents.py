@@ -1022,6 +1022,10 @@ def _abstain_narrative(
 # ===========================================================================
 
 def _cli() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "--verified-incident":
+        from investigation.verified import main
+        main(sys.argv[2:])
+        return
     scenario = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     persona = sys.argv[2] if len(sys.argv) > 2 else "VP of Revenue (Executive)"
 

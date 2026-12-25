@@ -119,14 +119,27 @@ the existing Streamlit and live LLM paths still use the original three scenarios
 This benchmark is a foundation for later generalization, not a measurement of
 live LLM accuracy or real customer outcomes.
 
-## Phase 4 (V2.4) — independent verification and action repair (planned)
+## Phase 4 (V2.4) — independent verification and action repair (implemented in general incident CLI)
 
-Connect the general incident interface to the real investigation orchestrator.
-Verify factual claims against computed metric/evidence IDs, enforce persona
-scope on action output, return structured validation errors and allow a bounded
-repair only after the safety gate passes. Add adversarial document and schema
-contract tests. Do not let repair increase confidence or override abstention.
-Compare the actual live model against the frozen benchmark and reference policies.
+The general subscription incident path now runs through the existing
+`agents.py --verified-incident` entry point (also available as a Python module).
+It collects scoped as-of data using the V2.3 adaptive reference policy,
+passes an authorized frozen snapshot to a proposal writer (offline reference
+or opt-in Groq), checks closed-schema metric claims, citations and review-only
+recommendations independently of the model, and allows one correction request.
+The observation gate short-circuits model calls when abstention is required.
+Malformed, repeated or unsupported proposals fail closed; rejected drafts are
+quarantined in explicit local audit mode. No model confidence score or external
+action execution is permitted.
+
+See [V2.4 verification](V2_4_VERIFICATION.md) for reproducible fault-injection
+results and CLI instructions. Live Groq integration is SDK-mock tested, not
+evaluated with a provider key. The original Streamlit/three-scenario debate
+remains unchanged; this is a separate general incident orchestration route,
+not a replacement of that legacy debate. Before a pilot, integrate the generic
+route into the UI, broaden evidence verification beyond lexical heuristics,
+evaluate actual live models on independently labeled incidents, and implement
+authenticated persona/tenant controls.
 
 ## Phase 5 (V2.5) — scoped organisational memory (planned)
 

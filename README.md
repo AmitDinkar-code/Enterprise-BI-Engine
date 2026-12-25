@@ -1,6 +1,6 @@
 # Enterprise BI Engine — Multi-Agent Adversarial Diagnostics Stack
 
-## V2 Phases 1–3: adaptive investigation, analytical tools and evaluation
+## V2 Phases 1–4: adaptive investigation, evaluation and verified correction
 
 This branch adds bounded evidence-driven refinement, cumulative retrieval, a
 round trace, read-only allowlisted analytical operations and fail-closed stopping
@@ -8,8 +8,13 @@ conditions without changing existing KPI arithmetic.
 Phase 3 adds an independent customer-level synthetic dataset and reproducible
 offline comparison of fixed versus adaptive reference policies. It does not
 replace the original three-scenario live/Replay application.
-See [the phased roadmap](docs/V2_ROADMAP.md) and
-[the V2.3 benchmark and instructions](docs/V2_3_BENCHMARK.md).
+Phase 4 adds a model-capable general incident path via
+`python agents.py --verified-incident ...`, independent typed claim verification
+and at most one repair request. Unsupported proposals fail closed; no action
+is executed. The original three-scenario Streamlit interface remains intact.
+See [the phased roadmap](docs/V2_ROADMAP.md),
+[the V2.3 benchmark](docs/V2_3_BENCHMARK.md) and
+[the V2.4 verification workflow](docs/V2_4_VERIFICATION.md).
 The original single-pass Round 2 claims below are historical prototype context.
 
 **Accenture Innovation Challenge 2026 · Round 2 · BusinessIntelligence.ai**

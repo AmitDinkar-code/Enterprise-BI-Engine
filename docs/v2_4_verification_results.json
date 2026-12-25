@@ -1,0 +1,214 @@
+{
+  "dev": {
+    "split": "dev",
+    "provider": "injected_faults",
+    "metrics": {
+      "shadow": {
+        "correct": 68,
+        "n": 96,
+        "exact_match": 0.7083333333333334,
+        "coverage": 0.5520833333333334,
+        "wrong_decisive": 9,
+        "required_abstentions_correct": 24,
+        "required_abstentions": 24
+      },
+      "gate_only": {
+        "correct": 33,
+        "n": 96,
+        "exact_match": 0.34375,
+        "coverage": 0.09375,
+        "wrong_decisive": 0,
+        "required_abstentions_correct": 24,
+        "required_abstentions": 24
+      },
+      "repair": {
+        "correct": 87,
+        "n": 96,
+        "exact_match": 0.90625,
+        "coverage": 0.65625,
+        "wrong_decisive": 0,
+        "required_abstentions_correct": 24,
+        "required_abstentions": 24
+      }
+    },
+    "verification": {
+      "initial_draft_rejections": 62,
+      "final_verification_failures": 0,
+      "repair_attempts": 62,
+      "verified_repairs": 54,
+      "average_calls_gate_only": 0.7395833333333334,
+      "average_calls_repair": 1.3854166666666667,
+      "by_fault": {
+        "clean": {
+          "n": 9,
+          "initial_rejected": 0,
+          "repair_calls": 0,
+          "verified_repair": 0,
+          "final_abstained": 0
+        },
+        "fake_citation": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        },
+        "observation_gate": {
+          "n": 25,
+          "initial_rejected": 0,
+          "repair_calls": 0,
+          "verified_repair": 0,
+          "final_abstained": 25
+        },
+        "persistent_metric": {
+          "n": 8,
+          "initial_rejected": 8,
+          "repair_calls": 8,
+          "verified_repair": 0,
+          "final_abstained": 8
+        },
+        "schema_extra": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        },
+        "unknown_metric": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        },
+        "unsafe_action": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        },
+        "wrong_decision": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        },
+        "wrong_metric": {
+          "n": 9,
+          "initial_rejected": 9,
+          "repair_calls": 9,
+          "verified_repair": 9,
+          "final_abstained": 0
+        }
+      }
+    }
+  },
+  "test": {
+    "split": "test",
+    "provider": "injected_faults",
+    "metrics": {
+      "shadow": {
+        "correct": 46,
+        "n": 64,
+        "exact_match": 0.71875,
+        "coverage": 0.5625,
+        "wrong_decisive": 6,
+        "required_abstentions_correct": 16,
+        "required_abstentions": 16
+      },
+      "gate_only": {
+        "correct": 22,
+        "n": 64,
+        "exact_match": 0.34375,
+        "coverage": 0.09375,
+        "wrong_decisive": 0,
+        "required_abstentions_correct": 16,
+        "required_abstentions": 16
+      },
+      "repair": {
+        "correct": 58,
+        "n": 64,
+        "exact_match": 0.90625,
+        "coverage": 0.65625,
+        "wrong_decisive": 0,
+        "required_abstentions_correct": 16,
+        "required_abstentions": 16
+      }
+    },
+    "verification": {
+      "initial_draft_rejections": 42,
+      "final_verification_failures": 0,
+      "repair_attempts": 42,
+      "verified_repairs": 36,
+      "average_calls_gate_only": 0.75,
+      "average_calls_repair": 1.40625,
+      "by_fault": {
+        "clean": {
+          "n": 6,
+          "initial_rejected": 0,
+          "repair_calls": 0,
+          "verified_repair": 0,
+          "final_abstained": 0
+        },
+        "fake_citation": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        },
+        "observation_gate": {
+          "n": 16,
+          "initial_rejected": 0,
+          "repair_calls": 0,
+          "verified_repair": 0,
+          "final_abstained": 16
+        },
+        "persistent_metric": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 0,
+          "final_abstained": 6
+        },
+        "schema_extra": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        },
+        "unknown_metric": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        },
+        "unsafe_action": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        },
+        "wrong_decision": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        },
+        "wrong_metric": {
+          "n": 6,
+          "initial_rejected": 6,
+          "repair_calls": 6,
+          "verified_repair": 6,
+          "final_abstained": 0
+        }
+      }
+    }
+  }
+}

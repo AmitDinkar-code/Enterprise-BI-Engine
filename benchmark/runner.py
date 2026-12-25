@@ -18,7 +18,7 @@ MAX_ROUNDS = 3
 MAX_RECORDS = 6
 
 
-def investigate(store, incident, policy):
+def investigate(store, incident, policy, *, include_evidence=False):
     """Reference policy, not the existing LLM/Replay diagnosis implementation.
 
     Both variants share the same materiality, linkage and corroboration gates.
@@ -106,10 +106,13 @@ def investigate(store, incident, policy):
         prediction, reason = "abstain", "missing_text_corroboration"
     else:
         prediction = candidate
-    return {"incident_id": incident, "prediction": prediction, "reason": reason,
+    result = {"incident_id": incident, "prediction": prediction, "reason": reason,
             "snapshot": snap, "breakdown": breakdown, "linkage": linkage,
             "records": list(evidence), "rounds": rounds, "operations": ops, "trace": trace,
             "latency_ms": round((time.perf_counter() - start) * 1000, 3)}
+    if include_evidence:
+        result["evidence"] = [e.to_dict() for e in evidence.values()]
+    return result
 
 
 def score(predictions, truth):
