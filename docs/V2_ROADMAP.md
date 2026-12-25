@@ -148,11 +148,12 @@ hints are time/scope-filtered and isolated from current evidence. Legacy
 unscoped feedback is not promoted automatically; real identity and reviewed
 data migration remain production tasks.
 
-## Phase 6 (V2.6) — action outcomes (planned)
+## Phase 6 (V2.6) — approved review and outcome tracking (implemented locally)
 
-Add an approved-action lifecycle, baseline and post-intervention monitoring,
-outcome attribution and empirical confidence calibration. Log decisions and
-outcomes separately from the data known at diagnosis time.
+See [V2.6 outcomes](V2_6_OUTCOMES.md). Register, independently approve and log
+externally observed pre/post outcomes with comparison counts and availability.
+No action execution, causal attribution or empirical confidence calibration
+is claimed.
 
 ## V3.0 — controlled learning (planned)
 
