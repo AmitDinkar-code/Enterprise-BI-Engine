@@ -105,27 +105,55 @@ The investigation expander shows each tool result and provenance. The new
 regression tests exercise successful SQL, denied and unavailable operations,
 no repeated calls, second-round context, and the Streamlit analytical trace.
 
-## Phase 3 — independent verification and action repair (planned)
+## Phase 3 (V2.3) — customer-level data foundation and benchmark (implemented offline)
 
+A separate synthetic subscription warehouse supports arbitrary opaque incident
+IDs rather than the original three scenario numbers. It includes subscription
+prices, customer IDs, failures, recoveries, cancellations, history and available
+support records. Investigations use scoped read-only SQL and evidence as of the
+incident cutoff. The evaluation process separately reads generated ground truth.
+
+See [V2.3 benchmark](V2_3_BENCHMARK.md) for commands, data design, measured results
+and limitations. Both compared policies are deterministic reference policies;
+the existing Streamlit and live LLM paths still use the original three scenarios.
+This benchmark is a foundation for later generalization, not a measurement of
+live LLM accuracy or real customer outcomes.
+
+## Phase 4 (V2.4) — independent verification and action repair (planned)
+
+Connect the general incident interface to the real investigation orchestrator.
 Verify factual claims against computed metric/evidence IDs, enforce persona
 scope on action output, return structured validation errors and allow a bounded
 repair only after the safety gate passes. Add adversarial document and schema
 contract tests. Do not let repair increase confidence or override abstention.
+Compare the actual live model against the frozen benchmark and reference policies.
 
-## Phase 4 — scoped organisational memory (planned)
+## Phase 5 (V2.5) — scoped organisational memory (planned)
 
 Retrieve prior feedback from both Neo4j and the journal using persona, incident
 and provenance constraints. Store verified analyst corrections distinctly from
 unverified observations; treat historical feedback as contextual leads, not
 truth about the current incident. Test temporal isolation and recall quality.
 
-## Phase 5 — outcome evaluation and production integration (planned)
+## Phase 6 (V2.6) — action outcomes (planned)
 
 Add an approved-action lifecycle, baseline and post-intervention monitoring,
-reliable outcome attribution and empirical confidence calibration. Introduce real
-data connectors, authenticated access and a labelled incident benchmark. Evaluate
-single-pass vs iterative variants on accuracy, unsupported recommendations,
-coverage, abstention, latency and cost. No projected uplift is a measured result.
+outcome attribution and empirical confidence calibration. Log decisions and
+outcomes separately from the data known at diagnosis time.
+
+## V3.0 — controlled learning (planned)
+
+Use reviewed failures and outcomes to propose changes to retrieval, routing,
+thresholds or prompts. Version candidates, evaluate on independently held-out
+incidents, require human promotion and retain rollback. Do not automatically
+retrain or alter production behavior from unverified feedback.
+
+## V3.1–3.2 — production engineering and pilot (planned)
+
+Introduce real data connectors, authenticated access, tenant isolation, secrets,
+observability, CI, deployment and load/failure tests. Run a read-only pilot
+with analysts and measured operational outcomes before any production rollout.
+No projected uplift is a measured result.
 
 ## Constraints across all phases
 
@@ -135,6 +163,6 @@ coverage, abstention, latency and cost. No projected uplift is a measured result
 - No action generated solely because confidence is high; no automatic external
   interventions.
 - Bound rounds, candidate pool, documents, model timeouts and output repair.
-- The six-document synthetic corpus and heuristic confidence are still prototype
-  limitations. Real-world outcomes, semantic retrieval and calibration need a
-  larger independently labelled dataset.
+- The original three-scenario application and its heuristic confidence remain
+  prototype limitations. The V2.3 synthetic benchmark is separate and requires
+  independent real data, semantic retrieval evaluation and calibration.
