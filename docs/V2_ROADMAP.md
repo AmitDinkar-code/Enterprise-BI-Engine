@@ -141,32 +141,42 @@ route into the UI, broaden evidence verification beyond lexical heuristics,
 evaluate actual live models on independently labeled incidents, and implement
 authenticated persona/tenant controls.
 
-## Phase 5 (V2.5) — scoped organisational memory (planned)
+## Phase 5 (V2.5) — scoped reviewed memory (implemented locally)
 
-Retrieve prior feedback from both Neo4j and the journal using persona, incident
-and provenance constraints. Store verified analyst corrections distinctly from
-unverified observations; treat historical feedback as contextual leads, not
-truth about the current incident. Test temporal isolation and recall quality.
+See [V2.5 reviewed memory](V2_5_MEMORY.md). Approved structured historical
+hints are time/scope-filtered and isolated from current evidence. Legacy
+unscoped feedback is not promoted automatically; real identity and reviewed
+data migration remain production tasks.
 
-## Phase 6 (V2.6) — action outcomes (planned)
+## Phase 6 (V2.6) — approved review and outcome tracking (implemented locally)
 
-Add an approved-action lifecycle, baseline and post-intervention monitoring,
-outcome attribution and empirical confidence calibration. Log decisions and
-outcomes separately from the data known at diagnosis time.
+See [V2.6 outcomes](V2_6_OUTCOMES.md). Register, independently approve and log
+externally observed pre/post outcomes with comparison counts and availability.
+No action execution, causal attribution or empirical confidence calibration
+is claimed.
 
-## V3.0 — controlled learning (planned)
+## V3.0 — controlled policy adaptation (implemented locally)
 
-Use reviewed failures and outcomes to propose changes to retrieval, routing,
-thresholds or prompts. Version candidates, evaluate on independently held-out
-incidents, require human promotion and retain rollback. Do not automatically
-retrain or alter production behavior from unverified feedback.
+See [V3.0 learning](V3_0_LEARNING.md). Reviewed hints can propose a bounded
+retrieval policy challenger. Independent synthetic-seed evaluation, explicit
+separate reviewer promotion and rollback are enforced. The baseline remains
+the default; no autonomous training or production activation is claimed.
 
-## V3.1–3.2 — production engineering and pilot (planned)
+## V3.1 — production hardening foundation (implemented locally)
 
-Introduce real data connectors, authenticated access, tenant isolation, secrets,
-observability, CI, deployment and load/failure tests. Run a read-only pilot
-with analysts and measured operational outcomes before any production rollout.
-No projected uplift is a measured result.
+See [V3.1 service](V3_1_SERVICE.md). A bounded reference-only API enforces
+server-owned token/tenant/role mapping, separate read-only warehouses,
+request limits and fail-closed errors. Local container definition and
+regression script are included. Real identity/connectors/security/deployment
+review remain prerequisites.
+
+## V3.2 — synthetic shadow-pilot and external-pilot readiness (implemented locally)
+
+See [V3.2 pilot](V3_2_PILOT.md). Independent synthetic tenant populations
+exercise the real read-only API; quantitative and access-control evidence is
+recorded. A real customer pilot remains explicitly blocked pending external
+approval, independent real labels, identity, deployment/security validation
+and business outcome evidence.
 
 ## Constraints across all phases
 

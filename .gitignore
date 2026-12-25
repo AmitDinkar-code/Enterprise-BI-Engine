@@ -10,3 +10,4 @@ feedback_journal.jsonl
 .DS_Store
 .pytest_cache/
 benchmark_runs/
+runtime_data/

@@ -1,0 +1,112 @@
+{
+  "seed": 77,
+  "data_sha256": "ee5d673cc4a1d12503c5a6ef0cd5687b580cdc6267dc5147726dad440fb2c5e4",
+  "labels_sha256": "391e6dd49b6f9c6bb5db7f5785f3cd4b800ea85bd8b8dc45100dff8d54b3768d",
+  "baseline": {
+    "incidents": 64,
+    "exact_match": 1.0,
+    "coverage": 0.75,
+    "wrong_decisive_calls": 0,
+    "decisive_accuracy": 1.0,
+    "abstention_recall": 1.0,
+    "retrieval_precision_micro": 0.23809523809523808,
+    "retrieval_recall_micro": 0.8333333333333334,
+    "mean_rounds": 1.625,
+    "mean_warehouse_operations": 1.875,
+    "mean_retrieval_queries": 1.625,
+    "mean_latency_ms": 11.219828125,
+    "per_family": {
+      "competitor": {
+        "correct": 8,
+        "n": 8
+      },
+      "missing_linkage": {
+        "correct": 8,
+        "n": 8
+      },
+      "mixed": {
+        "correct": 8,
+        "n": 8
+      },
+      "normal": {
+        "correct": 8,
+        "n": 8
+      },
+      "payment_defect": {
+        "correct": 8,
+        "n": 8
+      },
+      "recovered_payment_distractor": {
+        "correct": 8,
+        "n": 8
+      },
+      "seasonal": {
+        "correct": 8,
+        "n": 8
+      },
+      "sparse_history": {
+        "correct": 8,
+        "n": 8
+      }
+    }
+  },
+  "candidate": {
+    "incidents": 64,
+    "exact_match": 1.0,
+    "coverage": 0.75,
+    "wrong_decisive_calls": 0,
+    "decisive_accuracy": 1.0,
+    "abstention_recall": 1.0,
+    "retrieval_precision_micro": 1.0,
+    "retrieval_recall_micro": 0.8333333333333334,
+    "mean_rounds": 1.625,
+    "mean_warehouse_operations": 1.875,
+    "mean_retrieval_queries": 0.625,
+    "mean_latency_ms": 10.3498125,
+    "per_family": {
+      "competitor": {
+        "correct": 8,
+        "n": 8
+      },
+      "missing_linkage": {
+        "correct": 8,
+        "n": 8
+      },
+      "mixed": {
+        "correct": 8,
+        "n": 8
+      },
+      "normal": {
+        "correct": 8,
+        "n": 8
+      },
+      "payment_defect": {
+        "correct": 8,
+        "n": 8
+      },
+      "recovered_payment_distractor": {
+        "correct": 8,
+        "n": 8
+      },
+      "seasonal": {
+        "correct": 8,
+        "n": 8
+      },
+      "sparse_history": {
+        "correct": 8,
+        "n": 8
+      }
+    }
+  },
+  "checks": {
+    "at_least_32": true,
+    "accuracy_not_worse": true,
+    "wrong_decisions_not_worse": true,
+    "required_abstention_not_worse": true,
+    "coverage_not_worse": true,
+    "recall_not_worse": true,
+    "fewer_retrieval_queries": true,
+    "warehouse_not_worse": true
+  },
+  "eligible": true
+}

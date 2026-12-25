@@ -1,6 +1,6 @@
 # Enterprise BI Engine — Multi-Agent Adversarial Diagnostics Stack
 
-## V2 Phases 1–4: adaptive investigation, evaluation and verified correction
+## V3.2: phased adaptive investigation, reviewed learning and shadow-pilot foundation
 
 This branch adds bounded evidence-driven refinement, cumulative retrieval, a
 round trace, read-only allowlisted analytical operations and fail-closed stopping
@@ -15,6 +15,14 @@ is executed. The original three-scenario Streamlit interface remains intact.
 See [the phased roadmap](docs/V2_ROADMAP.md),
 [the V2.3 benchmark](docs/V2_3_BENCHMARK.md) and
 [the V2.4 verification workflow](docs/V2_4_VERIFICATION.md).
+Phases 5–6 add [reviewed scoped memory](docs/V2_5_MEMORY.md) and
+[approved review / observed outcome tracking](docs/V2_6_OUTCOMES.md).
+V3.0 adds [offline challenger evaluation, promotion and rollback](docs/V3_0_LEARNING.md).
+V3.1 provides the [read-only tenant-scoped API and regression automation](docs/V3_1_SERVICE.md).
+V3.2 provides a [two-tenant synthetic shadow-pilot harness and readiness gate](docs/V3_2_PILOT.md).
+The real customer pilot remains blocked pending external approvals, data and
+deployment evidence; no production or live-model performance is asserted.
+
 The original single-pass Round 2 claims below are historical prototype context.
 
 **Accenture Innovation Challenge 2026 · Round 2 · BusinessIntelligence.ai**
