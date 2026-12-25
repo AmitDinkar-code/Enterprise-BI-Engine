@@ -1,0 +1,10 @@
+.git
+.env
+.venv
+*.duckdb*
+chroma_db
+benchmark_runs
+runtime_data
+feedback_journal.jsonl
+**/__pycache__
+.pytest_cache

@@ -162,12 +162,19 @@ retrieval policy challenger. Independent synthetic-seed evaluation, explicit
 separate reviewer promotion and rollback are enforced. The baseline remains
 the default; no autonomous training or production activation is claimed.
 
-## V3.1–3.2 — production engineering and pilot (planned)
+## V3.1 — production hardening foundation (implemented locally)
 
-Introduce real data connectors, authenticated access, tenant isolation, secrets,
-observability, CI, deployment and load/failure tests. Run a read-only pilot
-with analysts and measured operational outcomes before any production rollout.
-No projected uplift is a measured result.
+See [V3.1 service](V3_1_SERVICE.md). A bounded reference-only API enforces
+server-owned token/tenant/role mapping, separate read-only warehouses,
+request limits and fail-closed errors. Local container definition and
+regression script are included. Real identity/connectors/security/deployment
+review remain prerequisites.
+
+## V3.2 — pilot readiness (planned)
+
+Prepare a synthetic shadow-pilot harness and explicit readiness checklist;
+do not claim a customer pilot until approved data, identity, operator and
+deployment evidence exists.
 
 ## Constraints across all phases
 
