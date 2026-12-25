@@ -178,6 +178,16 @@ recorded. A real customer pilot remains explicitly blocked pending external
 approval, independent real labels, identity, deployment/security validation
 and business outcome evidence.
 
+## V3.3 — Olist real historical data integration (implemented)
+
+See [V3.3 Olist adapter](V3_3_OLIST.md). Six original anonymized e-commerce
+data tables imported with validity checks and a read-only, time-aware
+missed-delivery scan plus bounded retrospective review investigation. Actual
+aggregate results are versioned; original data stays local. This is a separate
+e-commerce route, not a live deployment, an MRR dataset or causal ground truth.
+Domain-specific model verification, chronological alert grouping, API/UI
+registration and authorized live data remain next steps.
+
 ## Constraints across all phases
 
 - SQL/Python owns quantitative truth; no arbitrary SQL from the LLM.
