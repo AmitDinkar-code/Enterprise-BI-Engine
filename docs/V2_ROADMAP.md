@@ -170,11 +170,13 @@ request limits and fail-closed errors. Local container definition and
 regression script are included. Real identity/connectors/security/deployment
 review remain prerequisites.
 
-## V3.2 — pilot readiness (planned)
+## V3.2 — synthetic shadow-pilot and external-pilot readiness (implemented locally)
 
-Prepare a synthetic shadow-pilot harness and explicit readiness checklist;
-do not claim a customer pilot until approved data, identity, operator and
-deployment evidence exists.
+See [V3.2 pilot](V3_2_PILOT.md). Independent synthetic tenant populations
+exercise the real read-only API; quantitative and access-control evidence is
+recorded. A real customer pilot remains explicitly blocked pending external
+approval, independent real labels, identity, deployment/security validation
+and business outcome evidence.
 
 ## Constraints across all phases
 
