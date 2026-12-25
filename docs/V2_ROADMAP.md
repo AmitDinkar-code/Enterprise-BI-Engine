@@ -141,12 +141,12 @@ route into the UI, broaden evidence verification beyond lexical heuristics,
 evaluate actual live models on independently labeled incidents, and implement
 authenticated persona/tenant controls.
 
-## Phase 5 (V2.5) — scoped organisational memory (planned)
+## Phase 5 (V2.5) — scoped reviewed memory (implemented locally)
 
-Retrieve prior feedback from both Neo4j and the journal using persona, incident
-and provenance constraints. Store verified analyst corrections distinctly from
-unverified observations; treat historical feedback as contextual leads, not
-truth about the current incident. Test temporal isolation and recall quality.
+See [V2.5 reviewed memory](V2_5_MEMORY.md). Approved structured historical
+hints are time/scope-filtered and isolated from current evidence. Legacy
+unscoped feedback is not promoted automatically; real identity and reviewed
+data migration remain production tasks.
 
 ## Phase 6 (V2.6) — action outcomes (planned)
 
